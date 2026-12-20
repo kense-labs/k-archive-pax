@@ -1,7 +1,7 @@
 namespace archive_pax;
 
 import std;
-import .internal.core;
+import .internal.archive_pax_core;
 
 struct PaxAttr {
     key: u8[..31] = "",
@@ -24,7 +24,7 @@ fn read_attrs(buf: const u8[:], out: PaxHeader&) -> i64 {
     var next = PaxHeader { .. };
     var pos: i64 = 0;
     while pos < buf.len {
-        let rec_len, kv_start, ok_l = core::parse_len_prefix(buf, pos);
+        let rec_len, kv_start, ok_l = archive_pax_core::parse_len_prefix(buf, pos);
         if !ok_l || rec_len <= (kv_start - pos) + 1 {
             return 1;
         }

@@ -1,4 +1,4 @@
-namespace core;
+namespace archive_pax_core;
 
 import std;
 
