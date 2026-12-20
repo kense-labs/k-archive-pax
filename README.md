@@ -1,6 +1,6 @@
 # k-archive-pax
 
-K0296 · 扩展头处理 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0296 · 扩展头处理 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 POSIX.1-2001 PAX 扩展头 (<length> <key>=<value>\n) 解析器，严格校验自描述记录字节长度、等号分隔符与结尾换行。
 
@@ -11,7 +11,7 @@ POSIX.1-2001 PAX 扩展头 (<length> <key>=<value>\n) 解析器，严格校验�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import archive_pax;`：
 
 ```sh
-k add kense-labs/k-archive-pax --version "^0.1.0"
+k add kense-labs/k-archive-pax --version "^0.1.1"
 k lock
 k audit
 ```
