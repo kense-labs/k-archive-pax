@@ -11,5 +11,11 @@ fn main() {
     // Wrong length (claims 11 instead of 12, lands on 'k' not '\n')
     let rc_b = archive_pax::read_attrs("11 path=a.k\n", hdr);
     assert(rc_b == 2 && archive_pax::pax_diagnostic(rc_b) == "record_length_mismatch");
+
+    // Invalid length prefix, truncated record, missing '=' & diagnostic
+    assert(archive_pax::read_attrs("bad\n", hdr) == 1);
+    assert(archive_pax::read_attrs("99 a=b\n", hdr) == 2);
+    assert(archive_pax::read_attrs("9 noeq!!\n", hdr) == 3);
+    assert(archive_pax::pax_diagnostic(3) == "malformed_attribute");
     print("E2E OK");
 }
