@@ -28,7 +28,10 @@ fn read_attrs(buf: const u8[:], out: PaxHeader&) -> i64 {
         if !ok_l || rec_len <= (kv_start - pos) + 1 {
             return 1;
         }
-        if pos + rec_len > buf.len || buf[pos + rec_len - 1] != 10 {
+        if pos + rec_len > buf.len {
+            return 2;
+        }
+        if buf[pos + rec_len - 1] != 10 {
             return 2;
         }
         let body = buf[kv_start..pos + rec_len - 1];

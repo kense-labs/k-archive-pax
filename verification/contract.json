@@ -2,7 +2,7 @@
   "scope": "POSIX.1-2001 PAX 扩展头 (<length> <key>=<value>\\n) 解析器，严格校验自描述记录字节长度、等号分隔符与结尾换行。",
   "domain": "覆盖合法 path/size 属性、长度声明偏大/偏小、缺少等号与缺少换行共 24 组样本。",
   "mutant": [
-    "if pos + rec_len > buf.len || buf[pos + rec_len - 1] != 10 {",
-    "if pos + rec_len > buf.len && buf[pos + rec_len - 1] != 10 {"
+    "if buf[pos + rec_len - 1] != 10 {",
+    "if buf[pos + rec_len - 1] == 0 {"
   ]
 }
