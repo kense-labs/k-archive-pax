@@ -13,14 +13,14 @@ struct PaxHeader {
     count: i64         = 0,
 }
 
-fn pax_diagnostic(rc: i64) -> const u8[:] {
+inline fn pax_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_length_prefix"; }
     if rc == 2 { return "record_length_mismatch"; }
     return "malformed_attribute";
 }
 
-fn read_attrs(buf: const u8[:], out: PaxHeader&) -> i64 {
+inline fn read_attrs(buf: const u8[:], out: PaxHeader&) -> i64 {
     var next = PaxHeader { .. };
     var pos: i64 = 0;
     while pos < buf.len {
@@ -34,12 +34,12 @@ fn read_attrs(buf: const u8[:], out: PaxHeader&) -> i64 {
         if buf[pos + rec_len - 1] != 10 {
             return 2;
         }
-        let body = buf[kv_start..pos + rec_len - 1];
+        let body = archive_pax_core::_k_sub(buf[..], kv_start, pos + rec_len - 1);
         let k, v, ok_eq = split_once(body, '=');
         if !ok_eq || k.len == 0 || k.len > 31 || v.len > 63 || next.count >= 16 {
             return 3;
         }
-        next.attrs[next.count] = PaxAttr { key: k, val: v };
+        next.attrs[(next.count) & 15] = PaxAttr { key: k, val: v };
         next.count += 1;
         pos += rec_len;
     }
