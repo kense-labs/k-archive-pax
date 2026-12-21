@@ -17,5 +17,15 @@ fn main() {
     assert(archive_pax::read_attrs("99 a=b\n", hdr) == 2);
     assert(archive_pax::read_attrs("9 noeq!!\n", hdr) == 3);
     assert(archive_pax::pax_diagnostic(3) == "malformed_attribute");
+
+    // get_attr, has_attr, write_attr, write_attrs round-trip
+    assert(archive_pax::read_attrs("12 path=a.k\n11 size=99\n", hdr) == 0);
+    assert(archive_pax::has_attr(hdr, "path") && !archive_pax::has_attr(hdr, "missing"));
+    var val: u8[..63] = "";
+    assert(archive_pax::get_attr(hdr, "size", val) && val[..] == "99");
+    var enc: u8[128] = [0; 128];
+    var elen: i64 = 0;
+    assert(archive_pax::write_attrs(hdr, enc, elen) == 0);
+    assert(enc[0..elen] == "12 path=a.k\n11 size=99\n");
     print("E2E OK");
 }

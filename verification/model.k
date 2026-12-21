@@ -36,4 +36,15 @@ fn main() {
             }
         }
     }
+    var hdr = archive_pax::PaxHeader { .. };
+    let rrc = archive_pax::read_attrs("12 path=a.k\n11 size=99\n", hdr);
+    var enc: u8[128] = [0; 128];
+    var elen: i64 = 0;
+    let wrc = archive_pax::write_attrs(hdr, enc, elen);
+    var val: u8[..63] = "";
+    let gok = archive_pax::get_attr(hdr, "size", val);
+    let rt_ok = rrc == 0 && wrc == 0 && gok && val[..] == "99" &&
+                archive_pax::has_attr(hdr, "path") &&
+                enc[0..elen] == "12 path=a.k\n11 size=99\n";
+    law(idx, true, rrc == 0 && wrc == 0, rt_ok);
 }

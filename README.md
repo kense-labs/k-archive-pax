@@ -8,7 +8,7 @@ English | [简体中文](README.zh-CN.md)
 
 ## Overview
 
-POSIX.1-2001 PAX 扩展头 (<length> <key>=<value>\n) 解析器，严格校验自描述记录字节长度、等号分隔符与结尾换行。
+POSIX.1-2001 PAX 扩展头 (<length> <key>=<value>\n) 编解码器（支持 `read_attrs`、`get_attr`、`has_attr`、`write_attr`、`write_attrs`），严格校验自描述记录字节长度、等号分隔符与结尾换行。
 
 ## Architecture
 

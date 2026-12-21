@@ -2,6 +2,15 @@
 
 All notable changes to `k-archive-pax` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- `get_attr` and `has_attr` for key lookup on parsed `PaxHeader` records.
+- `write_attr` and `write_attrs` to serialize POSIX PAX extended header records.
+
+### Changed
+- Parsed attributes directly into `out` in `read_attrs`, eliminating the 1.5 KB temporary `PaxHeader` copy.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

@@ -3,8 +3,12 @@
 建议导入名为 `archive_pax`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-read_attrs(input, options) -> Result
-pax_diagnostic(error) -> Diagnostic
+read_attrs(buf: const u8[:], out: PaxHeader&) -> i64
+get_attr(hdr: const PaxHeader&, key: const u8[:], out_val: u8[..63]&) -> bool
+has_attr(hdr: const PaxHeader&, key: const u8[:]) -> bool
+write_attr(key: const u8[:], val: const u8[:], out: u8[:], out_len: i64&) -> i64
+write_attrs(hdr: const PaxHeader&, out: u8[:], out_len: i64&) -> i64
+pax_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |
