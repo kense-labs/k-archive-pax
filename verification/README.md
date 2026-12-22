@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `89024654f8449d51d7198bdd33b1ea1638b3e916`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `9cac227a5a1d044a49847f43779456803a53be41`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为POSIX.1-2001 PAX 扩展头 (<length> <key>=<value>\n) 解析器，严格校验自描述记录字节长度、等号分隔符与结尾换行。
-- [独立判据及枚举](model.k) 生成 24 个观察值，期望为真的有 2 个，为假的有 22 个。
+- [独立判据及枚举](model.k) 生成 25 个观察值，期望为真的有 3 个，为假的有 22 个。
 - 输入边界为覆盖合法 path/size 属性、长度声明偏大/偏小、缺少等号与缺少换行共 24 组样本。
-- 契约文件 SHA-256 为 `a8e10b1a3cd1b8708042ecd03a7a7244b370661af91d29b9206ef0ba992fe5f4`。
+- 契约文件 SHA-256 为 `60758faa31bbf5b1c43984cc26f4b9df4e1d5442b3b3e305868a39e1bca2df4a`。
 
 ## 结果
 
 ```text
-states: 47 generated, 24 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=23 Evaluate=23
-VERDICT: PASS
 states: 49 generated, 25 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=24 Evaluate=24
+VERDICT: PASS
+states: 51 generated, 26 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=25 Evaluate=25
 VERDICT: PASS
 ```
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `if buf[pos + rec_len - 1] != 10 {` 改为 `if buf[pos + rec_len - 1] == 0 {` 后，第 4 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if pos + rec_len > blen || buf[pos + rec_len - 1] != 10 {` 改为 `if pos + rec_len > blen || buf[pos + rec_len - 1] == 0 {` 后，第 4 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
